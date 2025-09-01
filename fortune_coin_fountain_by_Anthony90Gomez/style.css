@@ -1,0 +1,131 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Merriweather', serif;
+    background: url('calm_landscape.png') no-repeat center center / cover; /* Added new background image */
+    background-color: #ADD8E6; /* Fallback color in case image fails to load */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+    overflow: hidden;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    max-width: 90%;
+    width: 400px;
+}
+
+h1 {
+    color: #4A2E00; /* Dark brown for a classic feel */
+    margin-bottom: 25px;
+}
+
+.fountain-container {
+    position: relative;
+    width: 250px; /* Adjust based on fountain image */
+    height: 250px; /* Adjust based on fountain image */
+    margin: 0 auto 30px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Align fountain base to the bottom */
+    overflow: hidden; /* Hide parts of the coin that go too high */
+}
+
+.fountain-base {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    z-index: 10;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+}
+
+.water-surface {
+    position: absolute;
+    bottom: 40px; /* Adjust to be within the fountain's basin */
+    width: 80%;
+    height: 30px; /* Represents the water level */
+    background: radial-gradient(circle at 50% 50%, #A0D2EB 0%, #68BBE3 100%);
+    border-radius: 50% / 10px; /* Oval shape for water */
+    z-index: 9;
+    box-shadow: inset 0 -3px 5px rgba(0, 0, 0, 0.2);
+}
+
+
+.coin {
+    position: absolute;
+    /* Initial position for the coin, calculated from container height */
+    top: calc(250px - 60px - 50px); /* fountain-container height - desired bottom offset - coin height */
+    left: 50%;
+    transform: translateX(-50%); /* For horizontal centering with left: 50% */
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease-out; /* Smooth snapping back or initial placement */
+    z-index: 15;
+    cursor: grab; /* Indicate draggable */
+    opacity: 1; /* Ensure full opacity at start */
+}
+
+.coin.dragging {
+    cursor: grabbing;
+    transition: none !important; /* Disable existing transitions during drag */
+    z-index: 100; /* Bring coin to front during drag */
+}
+
+.coin.toss-animation {
+    animation: tossCoin 1.5s ease-in-out forwards;
+}
+
+@keyframes tossCoin {
+    0% {
+        transform: translate(-50%, 0) rotateY(0deg); /* Start at its current JS-set position */
+        opacity: 1;
+    }
+    20% {
+        transform: translate(-50%, -120px) rotateY(180deg); /* Arc up */
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-50%, -60px) rotateY(360deg); /* Mid-point of arc */
+        opacity: 1;
+    }
+    80% {
+        transform: translate(-50%, 0) rotateY(540deg); /* Falling towards water, back to initial vertical level */
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, 15px) rotateY(720deg) scale(0.9); /* Drop slightly into water (+15px down from start) */
+        opacity: 0.8; /* Slight transparency in water */
+        z-index: 15; /* Revert z-index */
+    }
+}
+
+
+.fortune-display {
+    background-color: #FFF8DC; /* Light cream background */
+    border: 1px solid #E2B04E;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 30px;
+    min-height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1em;
+    color: #5C4033; /* Darker text */
+    line-height: 1.5;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.fortune-display p {
+    margin: 0;
+}
